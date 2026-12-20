@@ -2,7 +2,7 @@
 
 **A stereo compressor plugin for macOS, Windows and Linux (VST3 · AU · CLAP · VST2).**
 
-Part of **[Epsilon Audio](https://github.com/natehouk/epsilon-plugins)**, a family of free, open-source plugins: Monolith, Caldera, Obsidian, Strata, Basalt, Gneiss, Mica, Flint, Granite, Magma, Schist, Slate, Talc, Geode and Malachite.
+Part of **[Epsilon Audio](https://github.com/natehouk/epsilon-plugins)**, a family of free plugins: Monolith, Caldera, Obsidian, Strata, Basalt, Gneiss, Mica, Flint, Granite, Magma, Schist, Slate, Talc, Geode and Malachite.
 
 ![Gneiss](screenshot.png)
 
@@ -203,4 +203,6 @@ New parameters, styles and presets are only ever appended, so saved sessions and
 
 ## License
 
-[MIT](LICENSE). Built with [DPF](https://github.com/DISTRHO/DPF) (ISC license) and its bundled NanoVG (zlib license). `plugins/Gneiss/ResizeHandle.hpp` comes from DPF's examples and keeps its ISC notice.
+The vendored headers in `plugins/Gneiss/common/` retain the license of the epsilon-common revision recorded in that directory.
+
+[MITNC-1.0](LICENSE) (source-available). Built with [DPF](https://github.com/DISTRHO/DPF) (ISC license) and its bundled NanoVG (zlib license). `plugins/Gneiss/ResizeHandle.hpp` comes from DPF's examples and keeps its ISC notice.
