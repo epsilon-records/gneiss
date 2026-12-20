@@ -1,4 +1,4 @@
-// Factory presets (each lists only what it changes from the engine defaults). License: MIT.
+// Factory presets (each lists only what it changes from the engine defaults). License: MITNC-1.0.
 // Engine defaults: Clean, threshold -18 dB, 4:1, 6 dB knee, 10 ms attack, 150 ms release, linked stereo.
 #pragma once
 #include "GneissEngine.hpp"

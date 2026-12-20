@@ -5,7 +5,7 @@
 // tempo-synced pulse triggering, audition of the trigger and of the gain change, EBU R128 loudness metering.
 // Clean-room implementation from public, generic techniques (log-domain gain computer with quadratic soft knee,
 // branching attack/release smoothing, TPT state-variable filters, halfband oversampling, BS.1770 metering).
-// No third-party product code, assets or disassembly were used. License: MIT (see LICENSE).
+// No third-party product code, assets or disassembly were used. License: MITNC-1.0 (see LICENSE).
 
 #pragma once
 #include "common/Character.hpp"
