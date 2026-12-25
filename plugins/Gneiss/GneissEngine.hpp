@@ -206,6 +206,9 @@ public:
     void setTransport(bool playing, double ppq, double bpm) { tPlaying = playing; tPpq = ppq; tBpm = bpm > 1 ? bpm : 120.0; tValid = true; }
 
     // sc may be null when the host gives no sidechain
+    // a NaN or infinite sample would stay in the filters, delays and followers for good, so a bad sample becomes silence
+    static inline float cleanIn(float x) { return std::fabs(x) < 1e6f ? x : 0.f; }
+
     void process(const float* inL, const float* inR, const float* scL, const float* scR, float* outL, float* outR, uint32_t n) {
         const int style = clampi((int)(p[kStyle] + 0.5f), 0, kNumStyles - 1);
         const StyleDef& sd = styleDef(style);
@@ -252,10 +255,10 @@ public:
             sMake += (dbToGain(p[kGain] + autoDb) - sMake) * smooth;
             chr.tick();
 
-            float x[2] = { inL[i], inR[i] };
+            float x[2] = { cleanIn(inL[i]), cleanIn(inR[i]) };
             if (ms) { const float m = 0.5f * (x[0] + x[1]), s = 0.5f * (x[0] - x[1]); x[0] = m; x[1] = s; }
             float sc[2];
-            if (external) { sc[0] = scL[i]; sc[1] = scR[i]; if (ms) { const float m = 0.5f * (sc[0] + sc[1]), s = 0.5f * (sc[0] - sc[1]); sc[0] = m; sc[1] = s; } }
+            if (external) { sc[0] = cleanIn(scL[i]); sc[1] = cleanIn(scR[i]); if (ms) { const float m = 0.5f * (sc[0] + sc[1]), s = 0.5f * (sc[0] - sc[1]); sc[0] = m; sc[1] = s; } }
             else { sc[0] = x[0]; sc[1] = x[1]; }
             if (useEq) applyScEq(sc, ms);
 
@@ -311,7 +314,7 @@ public:
             const uint32_t w = lookPos;
             for (int c = 0; c < 2; ++c) {
                 look[c][w] = x[c];
-                dryLine[c][w] = c == 0 ? inL[i] : inR[i];
+                dryLine[c][w] = c == 0 ? cleanIn(inL[i]) : cleanIn(inR[i]);
                 xd[c] = look[c][(w + rd - (uint32_t)L) % rd];
                 dry[c] = dryLine[c][(w + rd - (uint32_t)(L + osLat)) % rd];
             }
@@ -354,7 +357,7 @@ public:
             for (int c = 0; c < 2; ++c) {
                 o[c] = (listen || delta) ? y[c] : dry[c] * (1.f - sMix) + y[c] * sMix;
                 if (!(std::fabs(o[c]) < 1e6f)) o[c] = 0.f;
-                mIn[c] = std::max(std::fabs(c == 0 ? inL[i] : inR[i]), mIn[c] * meterDecayPerSample);
+                mIn[c] = std::max(std::fabs(c == 0 ? cleanIn(inL[i]) : cleanIn(inR[i])), mIn[c] * meterDecayPerSample);
                 mOut[c] = std::max(std::fabs(o[c]), mOut[c] * meterDecayPerSample);
             }
             outL[i] = o[0]; outR[i] = o[1];

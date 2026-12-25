@@ -1,4 +1,7 @@
 // Gneiss — DPF plugin wrapper: parameters, programs, MIDI learn, MIDI and tempo triggering, latency, meters. License: MITNC-1.0.
+#if defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__
+# error "Build with -fno-finite-math-only (see the Makefile): the engine's NaN checks are compiled out without it"
+#endif
 #include "DistrhoPlugin.hpp"
 #include "ParamDefs.hpp"
 #include "Presets.hpp"
