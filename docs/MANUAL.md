@@ -446,4 +446,4 @@ Gneiss 2.0 is the same plugin (same IDs), version 2.0.
 
 ---
 
-Gneiss is source-available under the GPL-3.0-or-later license.
+Gneiss is free software under the GPL-3.0-or-later license.
