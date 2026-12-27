@@ -1,4 +1,4 @@
-// Gneiss — hover tips and the in-plugin help pages. License: MITNC-1.0.
+// Gneiss — hover tips and the in-plugin help pages. License: GPL-3.0-or-later.
 #pragma once
 #include "GneissEngine.hpp"
 #include "common/UiKit.hpp"
